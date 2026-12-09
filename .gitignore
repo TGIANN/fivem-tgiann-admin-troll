@@ -1,0 +1,12 @@
+node_modules/
+*.zip
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Local notes and keys, never public
+.claude/
+CLAUDE.md
+.npmrc
+.env
+.env.*

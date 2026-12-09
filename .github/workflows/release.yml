@@ -1,0 +1,94 @@
+# A GitHub release for every new version of tgiann-admin-troll.
+# The version is the one in tgiann-admin-troll/fxmanifest.lua; a release is made once per version (tag v<version>).
+# Release notes: the body of the "tgiann-admin-troll <version>" commit (FiveM Portal Push writes the changelog there),
+# else the commits since the previous release.
+# The zip holds [tgiann-admin-troll]/ with the built resource and tgiann-admin-troll-assets, ready to drop in.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ['tgiann-admin-troll/fxmanifest.lua']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        run: |
+          set -euo pipefail
+          version=$(sed -nE "s/^\s*version\s*\(?\s*['\"]([^'\"]+)['\"].*/\1/p" tgiann-admin-troll/fxmanifest.lua | head -n1)
+          if [ -z "$version" ]; then echo "no version in tgiann-admin-troll/fxmanifest.lua"; exit 1; fi
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag already released"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v4
+        if: steps.version.outputs.skip == 'false'
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.skip == 'false'
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: tgiann-admin-troll/pnpm-lock.yaml
+
+      - name: Build
+        if: steps.version.outputs.skip == 'false'
+        working-directory: tgiann-admin-troll
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Release
+        if: steps.version.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          name=tgiann-admin-troll
+          previous=$(git tag --list "v*" --sort=-creatordate | head -n1)
+          commit=$(git log -n1 --format=%H --grep="^$name $VERSION\$" || true)
+          body=""
+          if [ -n "$commit" ]; then body=$(git log -n1 --format=%b "$commit"); fi
+          {
+            if [ -n "$body" ]; then
+              echo "$body"
+            elif [ -n "$previous" ]; then
+              git log --no-merges --format='- %s' "$previous..HEAD"
+            fi
+            echo
+            echo "**Install:** download \`$name.zip\` and see the [README](https://github.com/${GITHUB_REPOSITORY}#installation)."
+          } > notes.md
+
+          # The built resource (no sources) and the tracked assets, under [tgiann-admin-troll]/.
+          root="pack/[$name]"
+          rm -rf pack ./*.zip && mkdir -p "$root/$name"
+          cp -r "$name/dist" "$name/locales" "$name/static" "$name/fxmanifest.lua" "$root/$name/"
+          git archive HEAD "$name-assets" | tar -x -C "$root"
+          (cd pack && zip -qr "../$name.zip" "[$name]")
+
+          gh release create "$TAG" "$name.zip" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md

@@ -1,0 +1,3 @@
+# FiveM resources sit deep in server folders: keep node_modules/.pnpm names short so
+# Windows paths stay under 260 characters (Node cannot read longer package.json paths).
+virtualStoreDirMaxLength: 30
