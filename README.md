@@ -161,7 +161,8 @@
 
 ## Installation
 
-1. Download the script from the [Releases](https://github.com/TGIANN/fivem-tgiann-admin-troll/releases) section.
-2. Extract the downloaded folder to your FiveM server's resource directory.
-3. Add `ensure [tgiann-admin-troll]` to your server.cfg file.
-4. Restart your FiveM server.
+1. Make sure [ox_lib](https://github.com/communityox/ox_lib) is installed and started before this script.
+2. Download the script from the [Releases](https://github.com/TGIANN/fivem-tgiann-admin-troll/releases) section.
+3. Extract the downloaded folder to your FiveM server's resource directory.
+4. Add `ensure [tgiann-admin-troll]` to your server.cfg file.
+5. Restart your FiveM server.
