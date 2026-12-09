@@ -1,7 +1,7 @@
 # Portal gets the built resource only, like the GitHub release zip; the source is on GitHub.
-src/
-web/
-scripts/
+src/**
+web/**
+scripts/**
 README.md
 biome.json
 package.json
