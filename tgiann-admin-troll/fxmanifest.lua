@@ -9,10 +9,8 @@ node_version '22'
 
 files {
 	'locales/*.json',
-	'dist/web/assets/index.css',
-	'dist/web/assets/index.js',
-	'dist/web/index.html',
-	'dist/web/vite.svg',
+	'dist/web/*',
+	'dist/web/assets/*',
 	'static/config.json',
 	'locales/en.json',
 }
