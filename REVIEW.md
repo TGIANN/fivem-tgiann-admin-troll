@@ -7,7 +7,7 @@ TGIANN FiveM resources: Lua 5.4 client and server code (some in `.tlua`, typed L
 - Important: a player-visible break, a client gaining money, items, vehicles or permissions it should not, one player's data reaching other players, a resource error or crash, or a broken rule from "Always check".
 - Everything else is a Nit at most. Report at most five Nits per review.
 - A behaviour claim needs a `file:line` in the source, not an inference from a name.
-- Where a `.tlua` file sits beside a `.lua` of the same name, the `.lua` is compiled from it: review the `.tlua`, and report the `.lua` only when it is out of step with its `.tlua`.
+- Where a `.tlua` file sits beside a `.lua` of the same name, or at the same path under the resource's `src/` (a cfx-lua-ls project: `src/client/main.tlua` builds `client/main.lua`, `src/fxmanifest.tlua` builds `fxmanifest.lua`), the `.lua` is compiled from it: review the `.tlua`, and report the `.lua` only when it is out of step with its `.tlua`.
 
 ## Always check
 
