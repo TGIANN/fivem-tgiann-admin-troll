@@ -18,6 +18,7 @@ TGIANN FiveM resources: Lua 5.4 client and server code (a few resources in TypeS
 - Cleanup: tables keyed by player `source` with no `playerDropped` cleanup; entities, props, blips or zones created with no removal on `onResourceStop`.
 - NUI runs on Chromium 144: `alert`, `confirm`, mutation events (`DOMNodeInserted` and friends) and `document.execCommand('copy')` are broken there; `fx_version` `adamant` or `bodacious` too. Player text rendered as HTML (`innerHTML`, `dangerouslySetInnerHTML`) is a security finding.
 - A new table with one row per character (a `citizenid`, `cid` or ESX character identifier column) must get a `{ table, column }` line in tgiann-multichar `configs/configDeleteTables.lua` in the same change.
+- A real-world brand or another game's name in player, admin or docs text (Google, WhatsApp, Botox, "like in the Sims"): Important (Cfx rules). A brand becomes its GTA V counterpart (Eyefind, LifeInvader, Bleeter) or a plain word. Functional technical names (a Discord webhook, a font name) are fine.
 - Fixes go into the code path that owns the behaviour. Report as Important a fix that only hides the symptom: a new thread, timer, retry loop or `Wait(n)` sized to win a race, a one-shot flag or second handler that undoes the first, a nil guard or `pcall` that hides why a value is wrong. Name the function that owns the real fix.
 
 ## Do not report
