@@ -1,13 +1,12 @@
 # Review instructions
 
-TGIANN FiveM resources: Lua 5.4 client and server code (some in `.tlua`, typed Lua; a few resources in TypeScript), React NUI, run on servers with hundreds of players. Each `tgiann-*` folder is one resource. Resources call each other through exports (`tgiann-lib`, `tgiann-phone`, `tgiann-voice` and others, often in another repository): do not guess how an export behaves, cite the call site and say what is assumed.
+TGIANN FiveM resources: Lua 5.4 client and server code (a few resources in TypeScript), React NUI, run on servers with hundreds of players. Each `tgiann-*` folder is one resource. Resources call each other through exports (`tgiann-lib`, `tgiann-phone`, `tgiann-voice` and others, often in another repository): do not guess how an export behaves, cite the call site and say what is assumed.
 
 ## What Important means here
 
 - Important: a player-visible break, a client gaining money, items, vehicles or permissions it should not, one player's data reaching other players, a resource error or crash, or a broken rule from "Always check".
 - Everything else is a Nit at most. Report at most five Nits per review.
 - A behaviour claim needs a `file:line` in the source, not an inference from a name.
-- Where a `.tlua` file sits beside a `.lua` of the same name, or at the same path under the resource's `src/` (a cfx-lua-ls project: `src/client/main.tlua` builds `client/main.lua`, `src/fxmanifest.tlua` builds `fxmanifest.lua`), the `.lua` is compiled from it: review the `.tlua`, and report the `.lua` only when it is out of step with its `.tlua`.
 
 ## Always check
 
